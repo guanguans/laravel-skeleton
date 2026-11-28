@@ -1,0 +1,37 @@
+ecs.php
+  h_f374ed0b3ee0f5 39-42
+app/Providers/DatabaseServiceProvider.php
+  s_46b26329d57b2c::t_6819214d52059a 144,146-147
+  h_f374ed0b3ee0f5 145
+  s_46b26329d57b2c::t_c977ab530e758e 148-150
+vendor-bin/common/composer.json
+  h_f374ed0b3ee0f5 4
+composer.json
+  h_f374ed0b3ee0f5 21-25,42,46-50,57,67,309,549-550,607-612,687-692
+  s_46b26329d57b2c::t_42d4a1331ed61b 614
+  s_46b26329d57b2c::t_8ae5a6fedafdb1 615
+  h_f374ed0b3ee0f5 693
+README.md
+  h_f374ed0b3ee0f5 67-72,74-75,132-135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4dccc84e9902c1100d7f11d7cd3b95b264c29d6e",
+  "prompts": {},
+  "humans": {
+    "h_f374ed0b3ee0f5": {
+      "author": "guanguans <ityaozm@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_46b26329d57b2c": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1795867964747",
+        "model": "unknown"
+      },
+      "human_author": null
+    }
+  }
+}
