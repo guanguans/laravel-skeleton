@@ -1,0 +1,68 @@
+app/Support/Rector/MixinStaticRector.php
+  h_f374ed0b3ee0f5 3
+tests/Feature/RulesTest.php
+  h_f374ed0b3ee0f5 5,10
+tests/Feature/ExampleTest.php
+  h_f374ed0b3ee0f5 5,10
+rector.dist.php
+  h_f374ed0b3ee0f5 24,146-149,197-198
+tests/TestCase.php
+  h_f374ed0b3ee0f5 5,10
+app/Models/User.php
+  h_f374ed0b3ee0f5 39-40
+phpstan.neon.dist
+  h_f374ed0b3ee0f5 209
+tests/Arch/NamingTest.php
+  h_f374ed0b3ee0f5 4-5,7,12
+tests/Pest.php
+  h_f374ed0b3ee0f5 5,10
+tests/Feature/PushDeerTest.php
+  h_f374ed0b3ee0f5 5,10
+tests/Arch/PresetTest.php
+  h_f374ed0b3ee0f5 4-5,7,12
+README.md
+  h_f374ed0b3ee0f5 67-72,74-75,132-135
+app/Providers/DatabaseServiceProvider.php
+  s_46b26329d57b2c::t_c977ab530e758e 154-156
+  s_46b26329d57b2c::t_6819214d52059a 146,153
+  s_46b26329d57b2c::t_67aea4e1254851 27
+  s_46b26329d57b2c::t_03e460b7724420 28
+  h_f374ed0b3ee0f5 147,150
+  s_46b26329d57b2c::t_a594051daee44b 148-149,151-152
+tests/Arch/OtherTest.php
+  h_f374ed0b3ee0f5 4-5,7,12
+tests/Feature/AuthTest.php
+  h_f374ed0b3ee0f5 5,10
+composer.json
+  h_f374ed0b3ee0f5 21-25,42,46-50,57,67,309,549-550,607-612,687-692
+  s_46b26329d57b2c::t_42d4a1331ed61b 614
+  s_46b26329d57b2c::t_f805b4b50aa695 615
+  h_f374ed0b3ee0f5 693
+app/Support/Rector/ClassHandleMethodRector.php
+  h_f374ed0b3ee0f5 3
+vendor-bin/common/composer.json
+  h_f374ed0b3ee0f5 4
+ecs.php
+  h_f374ed0b3ee0f5 39-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "16669909ba4c572f4beb20d391240f6da3b5177e",
+  "prompts": {},
+  "humans": {
+    "h_f374ed0b3ee0f5": {
+      "author": "guanguans <ityaozm@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_46b26329d57b2c": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1795867964747",
+        "model": "unknown"
+      },
+      "human_author": null
+    }
+  }
+}
