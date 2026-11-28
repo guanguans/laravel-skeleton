@@ -1,14 +1,16 @@
 <?php
 
 /** @noinspection AnonymousFunctionStaticInspection */
+/** @noinspection ClassConstantCanBeUsedInspection */
+/** @noinspection ClassnameLiteralInspection */
 /** @noinspection NullPointerExceptionInspection */
+/** @noinspection PhpFieldAssignmentTypeMismatchInspection */
 /** @noinspection PhpPossiblePolymorphicInvocationInspection */
 /** @noinspection PhpUndefinedClassInspection */
 /** @noinspection PhpUnhandledExceptionInspection */
 /** @noinspection PhpVoidFunctionResultUsedInspection */
+/** @noinspection SqlResolve */
 /** @noinspection StaticClosureCanBeUsedInspection */
-/** @noinspection ClassConstantCanBeUsedInspection */
-/** @noinspection ClassnameLiteralInspection */
 declare(strict_types=1);
 
 /**

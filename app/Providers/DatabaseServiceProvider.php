@@ -24,6 +24,8 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Events\DatabaseBusy;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\Events\StatementPrepared;
+use Illuminate\Database\Events\TransactionCommitted;
+use Illuminate\Database\Events\TransactionRolledBack;
 use Illuminate\Database\Schema\Builder;
 use Illuminate\Database\SQLiteConnection;
 use Illuminate\Notifications\AnonymousNotifiable;
@@ -138,6 +140,17 @@ final class DatabaseServiceProvider extends ServiceProvider
                             Request::url(),
                         ),
                     );
+                }
+            );
+
+            DB::whenTransactionRunsLongerThan(
+                CarbonInterval::seconds(15),
+                static function (
+                    Connection $connection,
+                    TransactionCommitted|TransactionRolledBack $transactionEvent,
+                    float $duration
+                ): void {
+                    Log::warning("Transaction on [{$connection->getName()}] took {$duration}ms");
                 }
             );
 

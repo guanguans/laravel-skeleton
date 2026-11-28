@@ -18,14 +18,14 @@ use App\Support\Rector\MixinStaticRector;
 use Ergebnis\Rector\Rules\Expressions\Arrays\SortAssociativeArrayByKeyRector;
 use Guanguans\PhpCsFixerCustomFixers\Support\Utils;
 use Guanguans\RectorRules\Rector\Array_\SortListItemOfSameScalarTypeRector;
-use Guanguans\RectorRules\Rector\File\AddNoinspectionDocblockToFileFirstStmtRector;
 use Guanguans\RectorRules\Rector\FunctionLike\RenameGarbageParamNameRector;
 use Guanguans\RectorRules\Rector\Name\RenameToConventionalCaseNameRector;
 use Guanguans\RectorRules\Rector\Scalar\ScalarValueToConstFetchRector;
+use Guanguans\RectorRules\Rector\String_\StringToClassConstantRector;
 use Guanguans\RectorRules\Set\SetList;
+use Guanguans\RectorRules\Support\Utils as RectorRulesUtils;
 use Pest\Rector\Rules\ChainExpectCallsRector;
 use Pest\Rector\Set\PestSetList;
-use Rector\CodeQuality\Rector\Class_\CompleteDynamicPropertiesRector;
 use Rector\CodeQuality\Rector\LogicalAnd\LogicalToBooleanRector;
 use Rector\CodingStyle\Rector\ArrowFunction\ArrowFunctionDelegatingCallToFirstClassCallableRector;
 use Rector\CodingStyle\Rector\Assign\SplitDoubleAssignRector;
@@ -34,14 +34,11 @@ use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPublicMethodParameterRector;
 use Rector\DeadCode\Rector\StmtsAwareInterface\RemoveDeadInstanceOfAssertRector;
-use Rector\Naming\Rector\Class_\RenamePropertyToMatchTypeRector;
-use Rector\Naming\Rector\ClassMethod\RenameParamToMatchTypeRector;
 use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
 use Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
 use Rector\Renaming\Rector\ClassConstFetch\RenameClassConstFetchRector;
 use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
-use Rector\Transform\Rector\String_\StringToClassConstantRector;
 use Rector\Transform\ValueObject\StringToClassConstant;
 use Rector\ValueObject\PhpVersion;
 use RectorLaravel\Rector\ArrayDimFetch\ArrayToArrGetRector;
@@ -71,10 +68,8 @@ return RectorConfig::configure()
     ])
     ->withSkip([
         RenameGarbageParamNameRector::class,
-        // RenameParamToMatchTypeRector::class,
-        // StringToClassConstantRector::class,
 
-        // Skip common rules.
+        /** @see SortListItemOfSameScalarTypeRector */
         ChainExpectCallsRector::class,
         LogicalToBooleanRector::class,
         NewlineBetweenClassLikeStmtsRector::class,
@@ -98,9 +93,6 @@ return RectorConfig::configure()
         CarbonToDateFacadeRector::class => [
             __DIR__.'/app/Listeners/TraceEventListener.php',
         ],
-        // CompleteDynamicPropertiesRector::class => [
-        //     __DIR__.'/app/Support/Mixin/',
-        // ],
         RemoveDeadInstanceOfAssertRector::class => [
             __DIR__.'/app/Providers/AppServiceProvider.php',
             __DIR__.'/app/Providers/AutowiredServiceProvider.php',
@@ -124,9 +116,6 @@ return RectorConfig::configure()
         RenameMethodRector::class => [
             __DIR__.'/app/Providers/ViewServiceProvider.php',
         ],
-        // RenamePropertyToMatchTypeRector::class => [
-        //     __DIR__.'/app/Support/VarDumper/ServerDumper.php',
-        // ],
         RenameToConventionalCaseNameRector::class => [
             __DIR__.'/app/Enums/',
             __DIR__.'/app/Models/',
@@ -154,10 +143,10 @@ return RectorConfig::configure()
         StringClassNameToClassConstantRector::class => [
             __DIR__.'/app/Providers/UnlessProductionAggregateServiceProvider.php',
         ],
-        // StringToClassConstantRector::class => [
-        //     __DIR__.'/app/Listeners/PrepareRequestListener.php',
-        //     __FILE__,
-        // ],
+        StringToClassConstantRector::class => [
+            __DIR__.'/app/Listeners/PrepareRequestListener.php',
+            __FILE__,
+        ],
         TypeHintTappableCallRector::class => [
             __DIR__.'/app/Providers/ValidatorServiceProvider.php',
             __DIR__.'/app/Support/Mixin/QueryBuilder/QueryBuilderMixin.php',
@@ -205,32 +194,17 @@ return RectorConfig::configure()
         ClassHandleMethodRector::class,
         MixinStaticRector::class,
     ])
-    ->withConfiguredRule(AddNoinspectionDocblockToFileFirstStmtRector::class, [
-        '*/app/Support/Mixin/*' => [
-            'OverrideMissingInspection',
-        ],
-        '*/tests/*' => [
-            'AnonymousFunctionStaticInspection',
-            'NullPointerExceptionInspection',
-            'PhpPossiblePolymorphicInvocationInspection',
-            'PhpUndefinedClassInspection',
-            'PhpUnhandledExceptionInspection',
-            'PhpVoidFunctionResultUsedInspection',
-            'StaticClosureCanBeUsedInspection',
-        ],
-    ])
-    // ->withConfiguredRule(StringToClassConstantRector::class, [
-    //     new StringToClassConstant('X-Request-Id', PrepareRequestListener::class, 'X_REQUEST_ID'),
-    // ])
-    ->withConfiguredRule(RenameToConventionalCaseNameRector::class, [
-        'DB',
-        'Debug',
-        'MIT',
-        'PDO',
-        'URL',
-        'Value',
-        'afterEach',
-        'beforeEach',
-        'current_password',
-        'new_password',
+    // ->withConfiguredRule(
+    //     ScalarValueToConstFetchRector::class,
+    //     RectorRulesUtils::configurationOfScalarValueToConstFetchRector(null, [
+    //         Carbon\Constants\DiffOptions::class,
+    //         Carbon\Constants\UnitValue::class,
+    //         Illuminate\Database\Eloquent\Model::class,
+    //         Symfony\Component\Console\Command\Command::class,
+    //         Symfony\Component\HttpFoundation\Request::class,
+    //         Symfony\Component\HttpKernel\HttpKernelInterface::class,
+    //     ])
+    // )
+    ->withConfiguredRule(StringToClassConstantRector::class, [
+        new StringToClassConstant('X-Request-Id', PrepareRequestListener::class, 'X_REQUEST_ID'),
     ]);

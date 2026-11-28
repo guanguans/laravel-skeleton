@@ -36,8 +36,8 @@ use Laravel\Sanctum\HasApiTokens;
     'password',
     'remember_token',
 ])]
-#[ObservedBy(classes: UserObserver::class)]
-#[UseFactory(factoryClass: UserFactory::class)]
+#[ObservedBy(UserObserver::class)]
+#[UseFactory(UserFactory::class)]
 class User extends Authenticatable implements MustVerifyEmail
 {
     // use Parental\HasChildren;

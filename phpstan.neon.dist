@@ -206,6 +206,7 @@ parameters:
         - identifier: shipmonk.forbiddenCast
 #        - identifier: shipmonk.iteratorToArrayWithoutPreserveKeys
         - identifier: shipmonk.publicPropertyNotReadonly
+        - identifier: shipmonk.stringInterpolationWithNull
         - identifier: shipmonk.unusedParameter
         - identifier: shipmonk.variableTypeOverwritten
         - identifier: symfony.noPublicNonActionMethodInController
