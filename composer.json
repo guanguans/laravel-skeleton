@@ -25,7 +25,7 @@
         "laravel/tinker": "^3.2",
         "lorisleiva/cron-translator": "^0.5",
         "mtownsend/read-time": "^2.0",
-        "overtrue/laravel-uploader": "^3.4",
+        "overtrue/laravel-uploader": "^4.0",
         "php-open-source-saver/jwt-auth": "^2.10",
         "spatie/laravel-image-optimizer": "^1.8",
         "spatie/laravel-schemaless-attributes": "^2.6",
